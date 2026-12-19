@@ -1,0 +1,121 @@
+---
+import type { Dict } from '../i18n';
+import { site } from '../i18n';
+
+interface Props {
+  t: Dict;
+}
+const { t } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer id="contacto" class="contact">
+  <div class="wrap contact__inner">
+    <h2 class="contact__title display" data-reveal>
+      {[...t.contact.title].map((ch, i) => (
+        <span class="ch" style={`--i: ${i}`}>{ch}</span>
+      ))}
+    </h2>
+    <div class="contact__row">
+      <p class="contact__text" data-reveal>{t.contact.text}</p>
+      <div class="contact__actions" data-reveal style="--i: 1">
+        <a href={`mailto:${site.email}`} class="btn btn--light">{t.contact.email} <span class="arrow" aria-hidden="true">↗</span></a>
+        <button type="button" class="btn btn--outline" data-copy={site.email} data-copied={t.contact.copied}>
+          <span data-copy-label>{t.contact.copy}</span>
+        </button>
+        <a href={site.linkedin} class="btn btn--outline" target="_blank" rel="noopener">LinkedIn</a>
+        <a href={site.github} class="btn btn--outline" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <div class="contact__foot">
+      <span>© {year} {site.name}. {t.contact.rights}</span>
+      <span>{t.contact.role}</span>
+    </div>
+  </div>
+  <p class="sr-only" role="status" aria-live="polite" data-copy-status></p>
+</footer>
+
+<style>
+  .contact {
+    background: var(--accent);
+    color: #fff;
+  }
+  .contact__inner {
+    padding-top: clamp(88px, 11vw, 136px);
+    padding-bottom: 48px;
+  }
+  .contact__title {
+    margin: 0;
+    font-size: clamp(64px, 12vw, 168px);
+    line-height: 0.95;
+    letter-spacing: -0.05em;
+  }
+  .contact__title {
+    overflow: hidden;
+    padding-bottom: 0.08em;
+  }
+  .ch {
+    display: inline-block;
+    white-space: pre;
+  }
+  .js .contact__title[data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+  .js .contact__title .ch {
+    transform: translateY(110%);
+    transition: transform 0.9s var(--ease);
+    transition-delay: calc(var(--i) * 45ms);
+  }
+  .js .contact__title.is-visible .ch {
+    transform: none;
+  }
+  .contact__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px 40px;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 40px;
+  }
+  .contact__text {
+    flex: 1 1 380px;
+    max-width: 560px;
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.55;
+  }
+  .contact__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .btn--light {
+    background: #fff;
+    color: var(--ink);
+  }
+  .btn--light:hover {
+    background: var(--ink);
+    color: #fff;
+  }
+  .btn--outline {
+    background: transparent;
+    border-color: #fff;
+    color: #fff;
+  }
+  .btn--outline:hover {
+    background: #fff;
+    color: var(--accent);
+  }
+  .contact__foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: clamp(72px, 9vw, 112px);
+    padding-top: 24px;
+    border-top: 1px solid #6f8fe6;
+    font-size: 14px;
+    color: #dce5ff;
+  }
+</style>

@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from './Header.astro';
+import Hero from './Hero.astro';
+import Metrics from './Metrics.astro';
+import About from './About.astro';
+import Experience from './Experience.astro';
+import Stack from './Stack.astro';
+import Projects from './Projects.astro';
+import Contact from './Contact.astro';
+import { dicts, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = dicts[lang];
+---
+
+<Base lang={lang}>
+  <Header t={t} />
+  <main id="main">
+    <Hero t={t} />
+    <Metrics t={t} />
+    <About t={t} />
+    <Experience t={t} />
+    <Stack t={t} />
+    <Projects t={t} />
+  </main>
+  <Contact t={t} />
+</Base>

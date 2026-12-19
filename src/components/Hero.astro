@@ -1,0 +1,175 @@
+---
+import type { Dict } from '../i18n';
+import { site } from '../i18n';
+
+interface Props {
+  t: Dict;
+}
+const { t } = Astro.props;
+---
+
+<section id="inicio" class="hero wrap">
+  <div class="hero__top">
+    <div class="hero__copy">
+      <p class="hero__status anim" style="--d: 0">
+        <span class="pulse" aria-hidden="true"></span>{t.hero.status}
+      </p>
+      <h1 class="hero__title display">
+        {t.hero.titleLines.map((line, i) => (
+          <span class="line">
+            <span class="line__inner" style={`--d: ${i + 1}`} set:html={line} />
+          </span>
+        ))}
+      </h1>
+    </div>
+    <figure class="hero__portrait" data-parallax>
+      <img src="/img/portrait.png" alt={t.hero.portraitAlt} width="375" height="666" fetchpriority="high" />
+    </figure>
+  </div>
+  <div class="hero__bottom anim" style="--d: 5">
+    <p class="hero__intro">{t.hero.intro}</p>
+    <div class="hero__actions">
+      <a href={site.cv} class="btn btn--primary" target="_blank" rel="noopener">
+        {t.hero.cv} <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+      <a href="#proyectos" class="btn btn--ghost">{t.hero.projects}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-top: clamp(48px, 8vw, 96px);
+    padding-bottom: clamp(56px, 7vw, 88px);
+  }
+  .hero__top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: clamp(32px, 5vw, 56px);
+    align-items: flex-end;
+  }
+  .hero__copy {
+    flex: 3 1 560px;
+    min-width: 0;
+  }
+  .hero__status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    font-size: 15px;
+    color: var(--muted);
+  }
+  .pulse {
+    position: relative;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--ok);
+    flex: none;
+  }
+  .pulse::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: var(--ok);
+    animation: pulse 2s ease-out infinite;
+  }
+  @keyframes pulse {
+    to {
+      transform: scale(3);
+      opacity: 0;
+    }
+  }
+  .hero__title {
+    margin: 28px 0 0;
+    font-size: clamp(36px, 6.6vw, 92px);
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+  }
+  .line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.06em;
+  }
+  .line__inner {
+    display: inline-block;
+    animation: rise 1.1s var(--ease) both;
+    animation-delay: calc(var(--d) * 110ms + 100ms);
+  }
+  .hero__title :global(em) {
+    font-style: normal;
+    color: var(--accent);
+  }
+  @keyframes rise {
+    from {
+      transform: translateY(105%);
+    }
+  }
+  .anim {
+    animation: fade-up 1s var(--ease) both;
+    animation-delay: calc(var(--d) * 110ms + 100ms);
+  }
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+  }
+  .hero__portrait {
+    flex: 1 1 260px;
+    max-width: 360px;
+    margin: 0;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: 6px;
+    background: var(--sand);
+    animation: unveil 1.4s var(--ease) 0.4s both;
+  }
+  .hero__portrait img {
+    width: 100%;
+    height: 118%;
+    object-fit: cover;
+    object-position: 50% 15%;
+    transform: translateY(calc(var(--py, 0) * -1px)) scale(1.04);
+    will-change: transform;
+  }
+  @keyframes unveil {
+    from {
+      clip-path: inset(100% 0 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+  .hero__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px 40px;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 56px;
+    padding-top: 28px;
+    border-top: 1px solid var(--ink);
+  }
+  .hero__intro {
+    flex: 1 1 460px;
+    max-width: 640px;
+    margin: 0;
+    font-size: clamp(18px, 1.8vw, 21px);
+    line-height: 1.55;
+  }
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  @media (max-width: 640px) {
+    .hero__portrait {
+      max-width: none;
+      aspect-ratio: 1 / 1;
+      order: -1;
+    }
+  }
+</style>
