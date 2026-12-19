@@ -5,7 +5,7 @@ export default {
   meta: {
     title: 'Benjamín Rodríguez · DevOps Engineer',
     description:
-      'Ingeniero Civil Informático y DevOps Engineer en Santiago de Chile. Opero, automatizo y monitoreo infraestructura Linux, Kubernetes y Azure.',
+      'DevOps Engineer con más de 2 años de experiencia en CI/CD, cloud y automatización con Python. Azure, Linux, OpenShift y Terraform. Talca, Chile.',
   },
   nav: {
     about: 'Sobre mí',
@@ -19,68 +19,79 @@ export default {
     skip: 'Saltar al contenido',
   },
   hero: {
-    status: 'Disponible · Santiago de Chile · presencial, híbrido o remoto',
+    status: 'Disponible para nuevas oportunidades · Talca, Chile · presencial, híbrido o remoto',
     titleLines: ['DevOps con foco', 'en lo que', '<em>no se ve</em>: que', 'todo funcione.'],
-    intro: `Soy ${site.name}, Ingeniero Civil Informático en IBM Chile. Opero, automatizo y monitoreo infraestructura Linux, Kubernetes y Azure para equipos que necesitan servicios estables.`,
+    intro: `Soy ${site.name}, DevOps Engineer con más de 2 años de experiencia en CI/CD, cloud y automatización con Python. Hago que los despliegues sean confiables, que la infraestructura sea reproducible y que el trabajo manual desaparezca.`,
     cv: 'Descargar CV',
     projects: 'Ver proyectos',
     portraitAlt: 'Retrato de Benjamín Rodríguez',
     scroll: 'Desliza',
   },
+  metricsTitle: 'Resultados',
   metrics: [
-    { value: 30, suffix: '+', label: 'entornos monitoreados con una plataforma Checkmk que construí desde cero' },
-    { value: 2, suffix: '+ años', label: 'operando preproducción y producción en IBM' },
-    { value: 3, suffix: ' roles', label: 'en IBM: automatización, cloud y operación' },
+    { from: '~1 semana', count: 5, post: ' min', label: 'para analizar infraestructura, gracias a una herramienta en Python' },
+    { from: '~1 día', count: 1, pre: '< ', post: ' hora', label: 'para ejecutar un despliegue en un entorno bancario' },
+    { from: '', count: 30, post: '+', label: 'entornos monitoreados con una plataforma Checkmk creada desde cero' },
   ],
   about: {
     eyebrow: '01 — Sobre mí',
     quote:
       'Me gustan las plataformas donde la confiabilidad y la observabilidad no son un extra, sino el punto de partida.',
-    body: 'Empecé automatizando procesos con Python, pasé a gestionar despliegues en Azure y OpenShift, y hoy opero entornos on-premise críticos. Además viví 10 meses en Dinamarca con una Working Holiday, una experiencia que reforzó mi inglés y mi forma de trabajar con personas de otras culturas.',
+    body: 'He trabajado con Azure, Linux, OpenShift y Terraform en entornos empresariales, mejorando la confiabilidad de pipelines, el rendimiento de los sistemas y eliminando procesos manuales. Además viví 10 meses en Dinamarca con una Working Holiday, una experiencia que reforzó mi inglés y mi forma de trabajar con personas de otras culturas.',
     pillars: [
-      { title: 'Operación', text: 'Monitoreo y estabilidad de infraestructura Linux en entornos críticos.' },
-      { title: 'Automatización', text: 'Pipelines CI/CD y Python para eliminar el trabajo repetitivo.' },
-      { title: 'Colaboración', text: 'Documentación clara y trabajo con equipos distribuidos, en español o inglés.' },
+      { title: 'Entregar', text: 'Pipelines CI/CD confiables que acortan los ciclos de entrega.' },
+      { title: 'Automatizar', text: 'Herramientas en Python e infraestructura como código con Terraform.' },
+      { title: 'Observar', text: 'Monitoreo, alertas y respuesta a incidentes para sistemas estables.' },
     ],
   },
   experience: {
-    eyebrow: '02 — IBM Chile',
+    eyebrow: '02 — Trayectoria',
     title: 'Experiencia',
-    hint: 'Toca un rol para ver el detalle',
-    jobs: [
+    hint: 'Toca un área para ver el detalle',
+    company: 'IBM',
+    role: 'DevOps Engineer',
+    when: 'Enero 2024 — julio 2026',
+    place: 'Chile',
+    areas: [
       {
-        when: 'Enero 2025 — hoy',
-        title: 'DevOps / Ingeniero de Sistemas',
-        tags: ['RHEL 7/8', 'Checkmk', 'Monitoreo', 'Incidentes'],
-        desc: 'Administro entornos on-premise de preproducción y producción sobre RHEL, asegurando la disponibilidad de servicios críticos.',
-        highlights: [
-          'Diseñé e implementé desde cero una plataforma de monitoreo con Checkmk.',
-          'Hoy supervisa más de 30 entornos.',
-          'Gestión de incidentes y estabilidad de servidores de aplicación.',
+        title: 'CI/CD y entrega continua',
+        tags: ['Azure DevOps', 'GitHub Actions'],
+        points: [
+          'Diseñé y mejoré pipelines CI/CD en varios proyectos, aumentando su confiabilidad y reduciendo el trabajo manual.',
+          'Optimicé flujos para reducir fallas y acelerar los ciclos de entrega.',
+          'Detecté y resolví problemas de integración entre sistemas a través de los procesos de CI/CD.',
         ],
       },
       {
-        when: 'Julio 2024 — enero 2025',
-        title: 'DevOps Engineer · Despliegues cloud y on-prem',
-        tags: ['Azure', 'ARM', 'CI/CD', 'OpenShift'],
-        desc: 'Proyecto enfocado en la gestión de despliegues hacia Azure y OpenShift.',
-        highlights: [
-          'Infraestructura como código con plantillas ARM.',
-          'Definición de pipelines de build y release.',
-          'Resolución de fallas en procesos CI/CD en cloud y on-premise.',
+        title: 'Automatización con Python',
+        tags: ['Python', 'Scripting', 'Tooling'],
+        points: [
+          'Desarrollé herramientas para análisis de infraestructura y flujos operativos.',
+          'Bajé el análisis de infraestructura de cerca de una semana a cinco minutos.',
         ],
       },
       {
-        when: 'Enero 2024 — julio 2024',
-        title: 'Desarrollador de automatización · Integración de tickets',
-        tags: ['Python', 'POO & SOLID', 'Azure Boards', 'APIs'],
-        desc: 'Solución para sincronizar automáticamente los tickets entre la plataforma ITSM del cliente y Azure Boards.',
-        highlights: [
-          'Python orientado a objetos y principios SOLID.',
-          'Integración de múltiples APIs.',
-          'Manejo robusto de errores y logging.',
+        title: 'Infraestructura como código',
+        tags: ['Terraform', 'Azure', 'Linux RHEL'],
+        points: [
+          'Construí infraestructura con Terraform para despliegues reproducibles, consistentes y escalables entre entornos.',
+          'Reduje la ejecución de despliegues en un entorno bancario de cerca de un día a menos de una hora.',
         ],
       },
+      {
+        title: 'Observabilidad y confiabilidad',
+        tags: ['Checkmk', 'OpenShift', 'Incidentes'],
+        points: [
+          'Implementé desde cero una plataforma de monitoreo con Checkmk en más de 30 entornos, mejorando alertas y respuesta a incidentes.',
+          'Diagnostiqué microservicios en OpenShift, corrigiendo problemas de configuración y despliegue.',
+          'Trabajé con equipos multidisciplinarios para resolver incidentes de despliegue y sostener la entrega continua.',
+        ],
+      },
+    ],
+    educationTitle: 'Formación e idiomas',
+    education: [
+      { label: 'Ingeniería Civil Informática', detail: 'Universidad Católica del Maule · 2018 — 2023' },
+      { label: 'Idiomas', detail: 'Español nativo · Inglés B2' },
     ],
   },
   stack: {
@@ -88,10 +99,11 @@ export default {
     title: 'Con qué trabajo',
     all: 'Todo',
     groups: [
-      { id: 'cloud', name: 'DevOps & Cloud', items: ['Kubernetes', 'Docker', 'OpenShift', 'Azure', 'Azure DevOps', 'ARM Templates', 'CI/CD'] },
-      { id: 'infra', name: 'Infraestructura', items: ['Linux RHEL 7/8', 'Servidores de aplicación', 'On-premise'] },
-      { id: 'obs', name: 'Observabilidad', items: ['Checkmk', 'Alertas', 'Gestión de incidentes'] },
-      { id: 'code', name: 'Código', items: ['Python', 'Bash', 'APIs REST', 'Git · GitHub', 'n8n'] },
+      { id: 'cicd', name: 'CI/CD', items: ['Azure DevOps', 'GitHub Actions', 'Diseño de pipelines'] },
+      { id: 'cloud', name: 'Cloud & IaC', items: ['Azure', 'Terraform', 'Linux RHEL'] },
+      { id: 'containers', name: 'Contenedores', items: ['Docker', 'OpenShift', 'Kubernetes'] },
+      { id: 'obs', name: 'Confiabilidad', items: ['Checkmk', 'Observabilidad', 'Respuesta a incidentes', 'Debugging'] },
+      { id: 'code', name: 'Código y equipo', items: ['Python', 'Git', 'Azure Boards', 'Documentación'] },
     ],
   },
   projects: {
@@ -120,7 +132,7 @@ export default {
     email: 'Escríbeme',
     copy: 'Copiar correo',
     copied: 'Correo copiado',
-    role: 'Ingeniero Civil Informático · DevOps Engineer',
+    role: 'DevOps Engineer · Ingeniero Civil Informático',
     rights: 'Todos los derechos reservados.',
   },
 };

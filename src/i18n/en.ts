@@ -6,7 +6,7 @@ const en: typeof es = {
   meta: {
     title: 'Benjamín Rodríguez · DevOps Engineer',
     description:
-      'Computer Science Engineer and DevOps Engineer based in Santiago, Chile. I run, automate and monitor Linux, Kubernetes and Azure infrastructure.',
+      'DevOps Engineer with 2+ years of experience in CI/CD, cloud and Python automation. Azure, Linux, OpenShift and Terraform. Based in Talca, Chile.',
   },
   nav: {
     about: 'About',
@@ -20,67 +20,78 @@ const en: typeof es = {
     skip: 'Skip to content',
   },
   hero: {
-    status: 'Available · Santiago, Chile · on-site, hybrid or remote',
+    status: 'Open to new opportunities · Talca, Chile · on-site, hybrid or remote',
     titleLines: ['DevOps focused', 'on what you', '<em>don’t see</em>:', 'things just work.'],
-    intro: `I'm ${site.name}, a Computer Science Engineer at IBM Chile. I run, automate and monitor Linux, Kubernetes and Azure infrastructure for teams that need stable services.`,
+    intro: `I'm ${site.name}, a DevOps Engineer with 2+ years of experience in CI/CD, cloud and Python automation. I make deployments reliable, infrastructure reproducible and manual work disappear.`,
     cv: 'Download CV',
     projects: 'See projects',
     portraitAlt: 'Portrait of Benjamín Rodríguez',
     scroll: 'Scroll',
   },
+  metricsTitle: 'Results',
   metrics: [
-    { value: 30, suffix: '+', label: 'environments monitored with a Checkmk platform I built from scratch' },
-    { value: 2, suffix: '+ years', label: 'running pre-production and production at IBM' },
-    { value: 3, suffix: ' roles', label: 'at IBM: automation, cloud and operations' },
+    { from: '~1 week', count: 5, post: ' min', label: 'to analyze infrastructure, thanks to a Python tool' },
+    { from: '~1 day', count: 1, pre: '< ', post: ' hour', label: 'to run a deployment in a banking environment' },
+    { from: '', count: 30, post: '+', label: 'environments monitored with a Checkmk platform built from scratch' },
   ],
   about: {
     eyebrow: '01 — About',
     quote: 'I like platforms where reliability and observability are not an extra, but the starting point.',
-    body: 'I started by automating processes with Python, moved on to managing deployments on Azure and OpenShift, and today I run critical on-premise environments. I also lived in Denmark for 10 months on a Working Holiday, which strengthened my English and the way I work with people from other cultures.',
+    body: 'I have worked with Azure, Linux, OpenShift and Terraform in enterprise environments, making pipelines more reliable, improving system performance and removing manual processes. I also lived in Denmark for 10 months on a Working Holiday, which strengthened my English and the way I work with people from other cultures.',
     pillars: [
-      { title: 'Operations', text: 'Monitoring and stability of Linux infrastructure in critical environments.' },
-      { title: 'Automation', text: 'CI/CD pipelines and Python to remove repetitive work.' },
-      { title: 'Collaboration', text: 'Clear documentation and work with distributed teams, in Spanish or English.' },
+      { title: 'Deliver', text: 'Reliable CI/CD pipelines that shorten delivery cycles.' },
+      { title: 'Automate', text: 'Python tooling and infrastructure as code with Terraform.' },
+      { title: 'Observe', text: 'Monitoring, alerting and incident response for stable systems.' },
     ],
   },
   experience: {
-    eyebrow: '02 — IBM Chile',
+    eyebrow: '02 — Career',
     title: 'Experience',
-    hint: 'Tap a role to see the details',
-    jobs: [
+    hint: 'Tap an area to see the details',
+    company: 'IBM',
+    role: 'DevOps Engineer',
+    when: 'January 2024 — July 2026',
+    place: 'Chile',
+    areas: [
       {
-        when: 'January 2025 — present',
-        title: 'DevOps / Systems Engineer',
-        tags: ['RHEL 7/8', 'Checkmk', 'Monitoring', 'Incidents'],
-        desc: 'I run on-premise pre-production and production environments on RHEL, keeping critical services available.',
-        highlights: [
-          'Designed and built a Checkmk monitoring platform from scratch.',
-          'It now supervises more than 30 environments.',
-          'Incident management and application server stability.',
+        title: 'CI/CD and continuous delivery',
+        tags: ['Azure DevOps', 'GitHub Actions'],
+        points: [
+          'Designed and improved CI/CD pipelines across multiple projects, increasing reliability and reducing manual effort.',
+          'Optimized workflows to reduce failures and speed up delivery cycles.',
+          'Identified and resolved integration issues across systems through CI/CD processes.',
         ],
       },
       {
-        when: 'July 2024 — January 2025',
-        title: 'DevOps Engineer · Cloud & on-prem deployments',
-        tags: ['Azure', 'ARM', 'CI/CD', 'OpenShift'],
-        desc: 'Project focused on managing deployments to Azure and OpenShift.',
-        highlights: [
-          'Infrastructure as code with ARM templates.',
-          'Defined build and release pipelines.',
-          'Troubleshot CI/CD issues across cloud and on-premise.',
+        title: 'Python automation',
+        tags: ['Python', 'Scripting', 'Tooling'],
+        points: [
+          'Built tools for infrastructure analysis and operational workflows.',
+          'Cut infrastructure analysis from about one week to five minutes.',
         ],
       },
       {
-        when: 'January 2024 — July 2024',
-        title: 'Automation Developer · Ticket integration',
-        tags: ['Python', 'OOP & SOLID', 'Azure Boards', 'APIs'],
-        desc: 'A solution that keeps tickets in sync between the client’s ITSM platform and Azure Boards.',
-        highlights: [
-          'Object-oriented Python following SOLID principles.',
-          'Integration of multiple APIs.',
-          'Robust error handling and logging.',
+        title: 'Infrastructure as code',
+        tags: ['Terraform', 'Azure', 'Linux RHEL'],
+        points: [
+          'Built infrastructure with Terraform for reproducible, consistent and scalable deployments across environments.',
+          'Cut deployment execution in a banking environment from about one day to under an hour.',
         ],
       },
+      {
+        title: 'Observability and reliability',
+        tags: ['Checkmk', 'OpenShift', 'Incidents'],
+        points: [
+          'Implemented a Checkmk monitoring platform from scratch across 30+ environments, improving alerting and incident response.',
+          'Troubleshot microservices on OpenShift, fixing configuration and deployment issues.',
+          'Worked with cross-functional teams to resolve deployment issues and support continuous delivery.',
+        ],
+      },
+    ],
+    educationTitle: 'Education and languages',
+    education: [
+      { label: 'Computer Science Engineering', detail: 'Universidad Católica del Maule · 2018 — 2023' },
+      { label: 'Languages', detail: 'Spanish (native) · English (B2)' },
     ],
   },
   stack: {
@@ -88,10 +99,11 @@ const en: typeof es = {
     title: 'What I work with',
     all: 'All',
     groups: [
-      { id: 'cloud', name: 'DevOps & Cloud', items: ['Kubernetes', 'Docker', 'OpenShift', 'Azure', 'Azure DevOps', 'ARM Templates', 'CI/CD'] },
-      { id: 'infra', name: 'Infrastructure', items: ['Linux RHEL 7/8', 'Application servers', 'On-premise'] },
-      { id: 'obs', name: 'Observability', items: ['Checkmk', 'Alerting', 'Incident management'] },
-      { id: 'code', name: 'Code', items: ['Python', 'Bash', 'REST APIs', 'Git · GitHub', 'n8n'] },
+      { id: 'cicd', name: 'CI/CD', items: ['Azure DevOps', 'GitHub Actions', 'Pipeline design'] },
+      { id: 'cloud', name: 'Cloud & IaC', items: ['Azure', 'Terraform', 'Linux RHEL'] },
+      { id: 'containers', name: 'Containers', items: ['Docker', 'OpenShift', 'Kubernetes'] },
+      { id: 'obs', name: 'Reliability', items: ['Checkmk', 'Observability', 'Incident response', 'Debugging'] },
+      { id: 'code', name: 'Code & team', items: ['Python', 'Git', 'Azure Boards', 'Documentation'] },
     ],
   },
   projects: {
@@ -120,7 +132,7 @@ const en: typeof es = {
     email: 'Email me',
     copy: 'Copy email',
     copied: 'Email copied',
-    role: 'Computer Science Engineer · DevOps Engineer',
+    role: 'DevOps Engineer · Computer Science Engineer',
     rights: 'All rights reserved.',
   },
 };

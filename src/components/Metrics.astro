@@ -7,11 +7,12 @@ interface Props {
 const { t } = Astro.props;
 ---
 
-<section class="metrics wrap">
+<section class="metrics wrap" aria-label={t.metricsTitle}>
   {t.metrics.map((m, i) => (
     <div class="metric" data-reveal style={`--i: ${i}`}>
+      <p class="metric__from">{m.from ? <s>{m.from}</s> : <span aria-hidden="true">&nbsp;</span>}</p>
       <p class="metric__value display">
-        <span data-count={m.value}>{m.value}</span>{m.suffix}
+        {m.pre}<span data-count={m.count}>{m.count}</span>{m.post}
       </p>
       <p class="metric__label">{m.label}</p>
     </div>
@@ -24,6 +25,15 @@ const { t } = Astro.props;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 40px;
     padding-bottom: clamp(72px, 9vw, 112px);
+  }
+  .metric__from {
+    margin: 0 0 4px;
+    font-size: 15px;
+    color: var(--muted);
+  }
+  .metric__from s {
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
   }
   .metric__value {
     margin: 0;
