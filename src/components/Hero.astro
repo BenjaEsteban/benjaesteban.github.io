@@ -119,12 +119,13 @@ const { t } = Astro.props;
   }
   .hero__portrait {
     flex: 1 1 260px;
-    max-width: 360px;
+    max-width: 340px;
     margin: 0;
     aspect-ratio: 4 / 5;
+    /* Marco ovalado: la foto recortada sin fondo se asoma sobre un óvalo arena. */
+    border-radius: 50%;
     overflow: hidden;
-    /* Foto recortada sin fondo: flota directamente sobre el papel, sin marco. */
-    background: none;
+    background: var(--sand);
     animation: unveil 1.4s var(--ease) 0.4s both;
   }
   .hero__portrait img {
@@ -132,17 +133,9 @@ const { t } = Astro.props;
     height: 100%;
     object-fit: cover;
     object-position: 50% 0%;
-    /* Difumina en elipse alrededor de la cara para que los cortes de la foto original no se noten. */
-    -webkit-mask-image:
-      radial-gradient(ellipse 66% 66% at 52% 46%, #000 76%, transparent 100%),
-      linear-gradient(to bottom, transparent 0%, #000 9%, #000 82%, transparent 100%);
-    -webkit-mask-composite: source-in;
-    mask-image:
-      radial-gradient(ellipse 66% 66% at 52% 46%, #000 76%, transparent 100%),
-      linear-gradient(to bottom, transparent 0%, #000 9%, #000 82%, transparent 100%);
-    mask-composite: intersect;
-    /* Leve giro antihorario para enderezar la cabeza de la selfie. */
-    transform: translateY(calc(var(--py, 0) * -1px)) rotate(-7deg) scale(0.96);
+    /* Leve giro antihorario para enderezar la cabeza; el zoom evita que se vean los bordes de la foto. */
+    transform: translateY(calc(var(--py, 0) * -1px)) rotate(-7deg) scale(1.14);
+    transform-origin: 50% 40%;
     will-change: transform;
   }
   @keyframes unveil {
@@ -177,18 +170,16 @@ const { t } = Astro.props;
   }
   @media (max-width: 640px) {
     .hero__portrait {
+      width: min(72vw, 300px);
       max-width: none;
-      aspect-ratio: 1 / 1;
+      flex: none;
+      margin-inline: auto;
       order: -1;
     }
-    /* En el recorte cuadrado del celular el corte del pelo queda más arriba: fundido algo mayor. */
+    /* En celular el óvalo es más angosto: un poco más de zoom para que el corte del pelo quede fuera. */
     .hero__portrait img {
-      -webkit-mask-image:
-        radial-gradient(ellipse 66% 66% at 52% 50%, #000 76%, transparent 100%),
-        linear-gradient(to bottom, transparent 0%, #000 16%, #000 82%, transparent 100%);
-      mask-image:
-        radial-gradient(ellipse 66% 66% at 52% 50%, #000 76%, transparent 100%),
-        linear-gradient(to bottom, transparent 0%, #000 16%, #000 82%, transparent 100%);
+      transform: translateY(calc(var(--py, 0) * -1px)) rotate(-7deg) scale(1.24);
+      transform-origin: 50% 45%;
     }
   }
 </style>
