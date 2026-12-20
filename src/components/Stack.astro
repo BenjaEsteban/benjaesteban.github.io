@@ -1,0 +1,151 @@
+---
+import type { Dict } from '../i18n';
+
+interface Props {
+  t: Dict;
+}
+const { t } = Astro.props;
+const all = t.stack.groups.flatMap((g) => g.items.map((item) => ({ item, group: g.id })));
+const marquee = all.map((a) => a.item);
+---
+
+<section id="stack" class="stack">
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      {[0, 1].map(() => (
+        <span class="marquee__group display">
+          {marquee.map((m) => (
+            <span>
+              {m}
+              <i>✦</i>
+            </span>
+          ))}
+        </span>
+      ))}
+    </div>
+  </div>
+
+  <div class="wrap stack__inner">
+    <div class="section-head" data-reveal>
+      <h2 class="display section-title">{t.stack.title}</h2>
+      <p class="eyebrow">{t.stack.eyebrow}</p>
+    </div>
+    <div class="filters" role="group" aria-label={t.stack.title} data-reveal>
+      <button type="button" class="filter" aria-pressed="true" data-filter="all">{t.stack.all}</button>
+      {t.stack.groups.map((g) => (
+        <button type="button" class="filter" aria-pressed="false" data-filter={g.id}>
+          {g.name}
+        </button>
+      ))}
+    </div>
+    <ul class="chips" data-chips>
+      {all.map((a, i) => (
+        <li class="chip" data-group={a.group} data-reveal style={`--i: ${i % 8}`}>
+          {a.item}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .stack {
+    padding-top: clamp(40px, 5vw, 64px);
+    padding-bottom: clamp(80px, 10vw, 120px);
+    overflow: hidden;
+  }
+  .marquee {
+    border-block: 1px solid var(--ink);
+    padding: 22px 0;
+    margin-bottom: clamp(72px, 9vw, 112px);
+    overflow: hidden;
+  }
+  .marquee__track {
+    display: flex;
+    width: max-content;
+    animation: marquee 48s linear infinite;
+  }
+  .marquee:hover .marquee__track {
+    animation-play-state: paused;
+  }
+  .marquee__group {
+    display: flex;
+    font-size: clamp(28px, 3.4vw, 44px);
+    white-space: nowrap;
+  }
+  .marquee__group span {
+    display: inline-flex;
+    align-items: center;
+  }
+  .marquee__group i {
+    font-style: normal;
+    color: var(--accent);
+    font-size: 0.5em;
+    margin: 0 0.9em;
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee__track {
+      animation: none;
+    }
+  }
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+  .filter {
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 999px;
+    border: 1px solid var(--ink);
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+  }
+  .filter:hover {
+    background: var(--sand);
+  }
+  .filter[aria-pressed='true'] {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .chips {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .chip {
+    padding: 12px 20px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    font-size: 16px;
+    transition:
+      opacity 0.4s var(--ease),
+      transform 0.4s var(--ease),
+      background-color 0.4s,
+      border-color 0.4s,
+      color 0.4s;
+  }
+  .js .chip.is-visible.is-dim {
+    opacity: 0.28;
+    transform: scale(0.96);
+  }
+  .chip.is-match {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+</style>
