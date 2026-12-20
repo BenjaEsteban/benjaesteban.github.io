@@ -28,11 +28,10 @@ export default {
     scroll: 'Desliza',
   },
   metricsTitle: 'Resultados',
-  metricsBefore: 'Antes:',
   metrics: [
-    { from: '', count: 2, pre: '', post: '+ años', label: 'de experiencia como DevOps Engineer en entornos empresariales.' },
-    { from: '~1 semana', count: 5, pre: '', post: ' min', label: 'para un análisis de infraestructura que automaticé.' },
-    { from: '', count: 30, pre: '', post: '+', label: 'entornos monitoreados con una plataforma que implementé desde cero.' },
+    { lead: '', count: 2, post: '+ años', label: 'de experiencia en ingeniería DevOps, trabajando con infraestructura cloud, automatización y entornos empresariales.' },
+    { lead: 'De 1 semana a', count: 5, post: ' minutos', label: 'Redujo el tiempo de análisis de infraestructura mediante la automatización de procesos.' },
+    { lead: '', count: 30, post: '+', label: 'entornos monitoreados: diseñó e implementó desde cero una plataforma centralizada de monitoreo de infraestructura.' },
   ],
   about: {
     eyebrow: '01 — Sobre mí',

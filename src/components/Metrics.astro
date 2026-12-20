@@ -11,10 +11,10 @@ const { t } = Astro.props;
   {t.metrics.map((m, i) => (
     <div class="metric" data-reveal style={`--i: ${i}`}>
       <p class="metric__from">
-        {m.from ? <>{t.metricsBefore} <s>{m.from}</s></> : <span aria-hidden="true">&nbsp;</span>}
+        {m.lead ? m.lead : <span aria-hidden="true">&nbsp;</span>}
       </p>
       <p class="metric__value display">
-        {m.pre}<span data-count={m.count}>{m.count}</span>{m.post}
+        <span data-count={m.count}>{m.count}</span>{m.post}
       </p>
       <p class="metric__label">{m.label}</p>
     </div>
@@ -32,10 +32,6 @@ const { t } = Astro.props;
     margin: 0 0 4px;
     font-size: 15px;
     color: var(--ink-2);
-  }
-  .metric__from s {
-    text-decoration-color: var(--accent);
-    text-decoration-thickness: 2px;
   }
   .metric__value {
     margin: 0;

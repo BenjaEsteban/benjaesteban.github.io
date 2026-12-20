@@ -29,11 +29,10 @@ const en: typeof es = {
     scroll: 'Scroll',
   },
   metricsTitle: 'Results',
-  metricsBefore: 'Before:',
   metrics: [
-    { from: '', count: 2, pre: '', post: '+ years', label: 'of experience as a DevOps Engineer in enterprise environments.' },
-    { from: '~1 week', count: 5, pre: '', post: ' min', label: 'for an infrastructure analysis I automated.' },
-    { from: '', count: 30, pre: '', post: '+', label: 'environments monitored with a platform I built from scratch.' },
+    { lead: '', count: 2, post: '+ years', label: 'of experience in DevOps engineering, working with cloud infrastructure, automation and enterprise environments.' },
+    { lead: 'From 1 week to', count: 5, post: ' minutes', label: 'Reduced infrastructure analysis time by automating processes.' },
+    { lead: '', count: 30, post: '+', label: 'environments monitored: designed and implemented a centralized infrastructure monitoring platform from scratch.' },
   ],
   about: {
     eyebrow: '01 — About',
