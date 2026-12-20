@@ -133,8 +133,9 @@ const { t } = Astro.props;
     height: 100%;
     object-fit: cover;
     object-position: 50% 0%;
-    /* Leve giro antihorario para enderezar la cabeza; el zoom evita que se vean los bordes de la foto. */
-    transform: translateY(calc(var(--py, 0) * -1px)) rotate(-7deg) scale(1.14);
+    /* Giro antihorario para enderezar la cabeza y desplazamiento a la izquierda para centrar la cara;
+       el zoom evita que se vean los bordes de la foto. */
+    transform: translate(-9%, calc(var(--py, 0) * -1px)) rotate(-7deg) scale(1.26);
     transform-origin: 50% 40%;
     will-change: transform;
   }
@@ -178,7 +179,7 @@ const { t } = Astro.props;
     }
     /* En celular el óvalo es más angosto: un poco más de zoom para que el corte del pelo quede fuera. */
     .hero__portrait img {
-      transform: translateY(calc(var(--py, 0) * -1px)) rotate(-7deg) scale(1.24);
+      transform: translate(-9%, calc(var(--py, 0) * -1px)) rotate(-7deg) scale(1.3);
       transform-origin: 50% 45%;
     }
   }
