@@ -133,14 +133,15 @@ const { t } = Astro.props;
     /* La foto ocupa un poco más que el óvalo: así sus bordes (pelo cortado arriba, brazo a la
        derecha) quedan fuera de la curva y no se ven, sin acercar demasiado la cara. */
     position: absolute;
-    top: -1%;
+    top: -4%;
     left: 50%;
-    width: 108%;
+    width: 114%;
     height: auto;
     max-width: none;
-    /* Desplaza a la izquierda para centrar la cara y gira levemente desde arriba para enderezarla. */
-    transform: translate(-54%, calc(var(--py, 0) * -1px)) rotate(-7deg);
-    transform-origin: 50% 0%;
+    /* Desplaza a la izquierda para centrar la cara y la gira sobre su propio centro para enderezarla
+       sin moverla de lugar. */
+    transform: translate(-57%, calc(var(--py, 0) * -1px)) rotate(-7deg);
+    transform-origin: 57% 28%;
     will-change: transform;
   }
   @keyframes unveil {
