@@ -132,10 +132,17 @@ const { t } = Astro.props;
     height: 100%;
     object-fit: cover;
     object-position: 50% 0%;
-    /* Difumina el borde inferior para que el recorte no termine en una línea dura. */
-    -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
-    transform: translateY(calc(var(--py, 0) * -1px));
+    /* Difumina en elipse alrededor de la cara para que los cortes de la foto original no se noten. */
+    -webkit-mask-image:
+      radial-gradient(ellipse 60% 62% at 52% 44%, #000 60%, transparent 100%),
+      linear-gradient(to bottom, transparent 0%, #000 20%, #000 72%, transparent 98%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      radial-gradient(ellipse 60% 62% at 52% 44%, #000 60%, transparent 100%),
+      linear-gradient(to bottom, transparent 0%, #000 20%, #000 72%, transparent 98%);
+    mask-composite: intersect;
+    /* Leve giro antihorario para enderezar la cabeza de la selfie. */
+    transform: translateY(calc(var(--py, 0) * -1px)) rotate(-7deg) scale(0.96);
     will-change: transform;
   }
   @keyframes unveil {
