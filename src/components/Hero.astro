@@ -23,7 +23,7 @@ const { t } = Astro.props;
       </h1>
     </div>
     <figure class="hero__portrait" data-parallax>
-      <img src="/img/portrait.png" alt={t.hero.portraitAlt} width="375" height="666" fetchpriority="high" />
+      <img src="/img/portrait.webp" alt={t.hero.portraitAlt} width="1125" height="1998" fetchpriority="high" />
     </figure>
   </div>
   <div class="hero__bottom anim" style="--d: 5">
@@ -124,7 +124,8 @@ const { t } = Astro.props;
     aspect-ratio: 4 / 5;
     overflow: hidden;
     border-radius: 6px;
-    background: var(--sand);
+    /* Foto recortada sin fondo: un degradado suave azul nórdico la separa del papel. */
+    background: linear-gradient(165deg, #dfe7fa 0%, #eef1f8 45%, var(--sand) 100%);
     animation: unveil 1.4s var(--ease) 0.4s both;
   }
   .hero__portrait img {
