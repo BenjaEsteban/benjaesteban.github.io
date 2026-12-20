@@ -130,25 +130,17 @@ const { t } = Astro.props;
     animation: unveil 1.4s var(--ease) 0.4s both;
   }
   .hero__portrait img {
-    /* La foto entra más pequeña en el óvalo para que se vean el pelo y la cara completos. */
+    /* La foto ocupa un poco más que el óvalo: así sus bordes (pelo cortado arriba, brazo a la
+       derecha) quedan fuera de la curva y no se ven, sin acercar demasiado la cara. */
     position: absolute;
-    top: 9%;
+    top: -1%;
     left: 50%;
-    width: 86%;
+    width: 108%;
     height: auto;
     max-width: none;
-    /* Funde solo los bordes de la foto original (pelo cortado arriba, hombros a los lados). */
-    -webkit-mask-image:
-      linear-gradient(to bottom, transparent 0%, #000 7%),
-      linear-gradient(to right, transparent 0%, #000 9%, #000 91%, transparent 100%);
-    -webkit-mask-composite: source-in;
-    mask-image:
-      linear-gradient(to bottom, transparent 0%, #000 7%),
-      linear-gradient(to right, transparent 0%, #000 9%, #000 91%, transparent 100%);
-    mask-composite: intersect;
-    /* Centra la cara (que en la foto está a la derecha) y gira levemente para enderezar la cabeza. */
-    transform: translate(-58%, calc(var(--py, 0) * -1px)) rotate(-7deg);
-    transform-origin: 50% 30%;
+    /* Desplaza a la izquierda para centrar la cara y gira levemente desde arriba para enderezarla. */
+    transform: translate(-54%, calc(var(--py, 0) * -1px)) rotate(-7deg);
+    transform-origin: 50% 0%;
     will-change: transform;
   }
   @keyframes unveil {
