@@ -25,7 +25,7 @@ const en: typeof es = {
     intro: `I'm ${site.name}, a DevOps Engineer with 2+ years of experience in CI/CD, cloud and Python automation. I make deployments reliable, infrastructure reproducible and manual work disappear.`,
     cv: 'Download CV',
     projects: 'See projects',
-    portraitAlt: 'Portrait of Benjamín Rodríguez',
+    portraitAlt: 'Line drawing of a person coding on a laptop',
     scroll: 'Scroll',
   },
   metricsTitle: 'Results',

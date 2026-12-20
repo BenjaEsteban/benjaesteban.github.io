@@ -9,7 +9,7 @@ interface Props {
 const { lang } = Astro.props;
 const t = dicts[lang];
 const canonical = new URL(Astro.url.pathname, site.url).href;
-const ogImage = new URL('/img/portrait-og.jpg', site.url).href;
+const ogImage = new URL('/img/og.png', site.url).href;
 ---
 
 <!doctype html>

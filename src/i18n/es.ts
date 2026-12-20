@@ -24,7 +24,7 @@ export default {
     intro: `Soy ${site.name}, DevOps Engineer con más de 2 años de experiencia en CI/CD, cloud y automatización con Python. Hago que los despliegues sean confiables, que la infraestructura sea reproducible y que el trabajo manual desaparezca.`,
     cv: 'Descargar CV',
     projects: 'Ver proyectos',
-    portraitAlt: 'Retrato de Benjamín Rodríguez',
+    portraitAlt: 'Ilustración a línea de una persona programando en su notebook',
     scroll: 'Desliza',
   },
   metricsTitle: 'Resultados',
