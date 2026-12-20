@@ -1,0 +1,99 @@
+---
+import type { Dict } from '../i18n';
+
+interface Props {
+  t: Dict;
+}
+const { t } = Astro.props;
+const words = t.about.quote.split(' ');
+---
+
+<section id="sobre-mi" class="about">
+  <div class="wrap about__inner">
+    <p class="eyebrow about__eyebrow" data-reveal>{t.about.eyebrow}</p>
+    <div class="about__main">
+      <p class="about__quote display" data-scrub>
+        {words.map((w) => (
+          <span class="word">{w} </span>
+        ))}
+      </p>
+      <p class="about__body" data-reveal>{t.about.body}</p>
+      <div class="pillars">
+        {t.about.pillars.map((p, i) => (
+          <div class="pillar" data-reveal style={`--i: ${i}`}>
+            <span class="pillar__num">0{i + 1}</span>
+            <h3 class="pillar__title">{p.title}</h3>
+            <p class="pillar__text">{p.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .about__inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px 64px;
+    padding-top: clamp(80px, 10vw, 128px);
+    padding-bottom: clamp(80px, 10vw, 128px);
+  }
+  .about__eyebrow {
+    flex: 1 1 220px;
+    margin: 8px 0 0;
+    color: #a9adb6;
+  }
+  .about__main {
+    flex: 3 1 600px;
+    min-width: 0;
+  }
+  .about__quote {
+    margin: 0;
+    font-size: clamp(30px, 3.6vw, 46px);
+    line-height: 1.22;
+    letter-spacing: -0.02em;
+  }
+  .js .about__quote .word {
+    opacity: var(--o, 0.18);
+    transition: opacity 0.25s linear;
+  }
+  .about__body {
+    margin: 36px 0 0;
+    max-width: 680px;
+    font-size: 18px;
+    line-height: 1.7;
+    color: #c9ccd2;
+  }
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 32px;
+    margin-top: 56px;
+    padding-top: 32px;
+    border-top: 1px solid #3a3d44;
+  }
+  .pillar__num {
+    font-size: 13px;
+    color: #a9adb6;
+  }
+  .pillar__title {
+    margin: 10px 0 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--accent-soft);
+  }
+  .pillar__text {
+    margin: 8px 0 0;
+    line-height: 1.55;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .js .about__quote .word {
+      opacity: 1;
+    }
+  }
+</style>

@@ -1,0 +1,139 @@
+---
+import type { Dict } from '../i18n';
+import { site } from '../i18n';
+
+interface Props {
+  t: Dict;
+}
+const { t } = Astro.props;
+---
+
+<section id="proyectos" class="projects wrap">
+  <div class="section-head" data-reveal>
+    <h2 class="display section-title">{t.projects.title}</h2>
+    <p class="eyebrow">{t.projects.eyebrow}</p>
+  </div>
+  <ul class="grid">
+    {t.projects.items.map((p, i) => (
+      <li data-reveal style={`--i: ${i}`}>
+        <a class="card" href={`${site.github}/${p.repo}`} target="_blank" rel="noopener">
+          <div class="card__top">
+            <span class="card__num">0{i + 1}</span>
+            <span class="card__arrow" aria-hidden="true">↗</span>
+          </div>
+          <h3 class="card__title display">{p.name}</h3>
+          <p class="card__desc">{p.desc}</p>
+          <ul class="card__tags">
+            {p.tags.map((tag) => (
+              <li>{tag}</li>
+            ))}
+          </ul>
+          <span class="card__repo">github.com/BenjaEsteban/{p.repo}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <div class="more" data-reveal>
+    <a href={site.github} class="btn btn--ghost" target="_blank" rel="noopener">
+      {t.projects.more} <span class="arrow" aria-hidden="true">↗</span>
+    </a>
+  </div>
+</section>
+
+<style>
+  .projects {
+    padding-bottom: clamp(88px, 11vw, 136px);
+  }
+  .grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr));
+    gap: 20px;
+  }
+  .grid > li {
+    display: flex;
+  }
+  .card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 28px;
+    min-height: 280px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    color: var(--ink);
+    text-decoration: none;
+    transition:
+      transform 0.5s var(--ease),
+      border-color 0.3s,
+      box-shadow 0.5s var(--ease);
+  }
+  .card:hover {
+    color: var(--ink);
+    transform: translateY(-6px);
+    border-color: var(--ink);
+    box-shadow: 0 18px 40px -24px rgb(22 24 29 / 0.45);
+  }
+  .card__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .card__num {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .card__arrow {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    transition:
+      background-color 0.3s,
+      color 0.3s,
+      transform 0.5s var(--ease);
+  }
+  .card:hover .card__arrow {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    transform: rotate(45deg);
+  }
+  .card__title {
+    margin: 12px 0 0;
+    font-size: 26px;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+  .card__desc {
+    margin: 0;
+    color: var(--ink-2);
+    line-height: 1.6;
+  }
+  .card__tags {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    font-size: 14px;
+    color: var(--accent);
+  }
+  .card__repo {
+    margin-top: auto;
+    padding-top: 12px;
+    font-size: 13px;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+  }
+  .more {
+    margin-top: 40px;
+  }
+</style>

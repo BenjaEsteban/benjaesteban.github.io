@@ -1,0 +1,282 @@
+---
+import type { Dict } from '../i18n';
+
+interface Props {
+  t: Dict;
+}
+const { t } = Astro.props;
+---
+
+<section id="experiencia" class="exp wrap">
+  <div class="section-head" data-reveal>
+    <h2 class="display section-title">{t.experience.title}</h2>
+    <p class="eyebrow">{t.experience.eyebrow}</p>
+  </div>
+  <div class="company" data-reveal>
+    <div>
+      <p class="company__name display">{t.experience.company}</p>
+      <p class="company__role">{t.experience.role} · {t.experience.place}</p>
+    </div>
+    <p class="company__when">{t.experience.when}</p>
+  </div>
+  <p class="exp__hint" data-reveal>{t.experience.hint}</p>
+  <ol class="jobs">
+    {t.experience.areas.map((area, i) => (
+      <li class="job" data-reveal style={`--i: ${i}`}>
+        <h3 class="job__heading">
+          <button
+            type="button"
+            class="job__toggle"
+            aria-expanded={i === 0 ? 'true' : 'false'}
+            aria-controls={`area-${i}`}
+            data-job-toggle
+          >
+            <span class="job__when">0{i + 1}</span>
+            <span class="job__title display">{area.title}</span>
+            <span class="job__icon" aria-hidden="true" />
+          </button>
+        </h3>
+        <div class="job__panel" id={`area-${i}`} data-open={i === 0 ? 'true' : 'false'}>
+          <div class="job__panel-inner">
+            <div class="job__content">
+              <ul class="job__list">
+                {area.points.map((h) => (
+                  <li>{h}</li>
+                ))}
+              </ul>
+              <ul class="tags">
+                {area.tags.map((tag) => (
+                  <li>{tag}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </li>
+    ))}
+  </ol>
+  <div class="edu" data-reveal>
+    <p class="eyebrow edu__title">{t.experience.educationTitle}</p>
+    {t.experience.education.map((e) => (
+      <div class="edu__item">
+        <p class="edu__label display">{e.label}</p>
+        <p class="edu__detail">{e.detail}</p>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .exp {
+    padding-top: clamp(80px, 10vw, 128px);
+    padding-bottom: clamp(48px, 6vw, 80px);
+  }
+  .company {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px 32px;
+    padding: 28px 32px;
+    margin-bottom: 40px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+  }
+  .company__name {
+    margin: 0;
+    font-size: clamp(32px, 4vw, 48px);
+    line-height: 1;
+  }
+  .company__role {
+    margin: 10px 0 0;
+    font-size: 18px;
+  }
+  .company__when {
+    margin: 0;
+    color: var(--muted);
+  }
+  .edu {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px 40px;
+    margin-top: 56px;
+  }
+  .edu__title {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+  .edu__label {
+    margin: 0;
+    font-size: 22px;
+  }
+  .edu__detail {
+    margin: 6px 0 0;
+    color: var(--muted);
+  }
+  .exp__hint {
+    margin: 0 0 20px;
+    color: var(--muted);
+    font-size: 15px;
+  }
+  .jobs {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-bottom: 1px solid var(--ink);
+  }
+  .job {
+    border-top: 1px solid var(--ink);
+  }
+  .job__heading {
+    margin: 0;
+    font: inherit;
+  }
+  .job__toggle {
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(160px, 1fr) minmax(0, 3fr) 48px;
+    gap: 24px;
+    align-items: center;
+    padding: 30px 0;
+    background: none;
+    border: 0;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .job__when {
+    color: var(--muted);
+    font-size: 15px;
+  }
+  .job__title {
+    font-size: clamp(22px, 2.4vw, 30px);
+    line-height: 1.2;
+    transition: transform 0.5s var(--ease), color 0.3s;
+  }
+  .job__toggle:hover .job__title {
+    transform: translateX(8px);
+    color: var(--accent);
+  }
+  .job__icon {
+    position: relative;
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    transition: background-color 0.3s, transform 0.5s var(--ease);
+  }
+  .job__icon::before,
+  .job__icon::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 14px;
+    height: 1.5px;
+    background: var(--ink);
+    transform: translate(-50%, -50%);
+  }
+  .job__icon::after {
+    transform: translate(-50%, -50%) rotate(90deg);
+    transition: transform 0.5s var(--ease);
+  }
+  .job__toggle[aria-expanded='true'] .job__icon {
+    background: var(--accent);
+    border-color: var(--accent);
+    transform: rotate(180deg);
+  }
+  .job__toggle[aria-expanded='true'] .job__icon::before,
+  .job__toggle[aria-expanded='true'] .job__icon::after {
+    background: #fff;
+  }
+  .job__toggle[aria-expanded='true'] .job__icon::after {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  .job__panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.6s var(--ease);
+  }
+  .job__panel[data-open='true'] {
+    grid-template-rows: 1fr;
+  }
+  .job__panel-inner {
+    overflow: hidden;
+  }
+  .job__content {
+    display: grid;
+    grid-template-columns: minmax(160px, 1fr) minmax(0, 3fr) 48px;
+    gap: 8px 24px;
+    padding-bottom: 36px;
+  }
+  .job__content > * {
+    grid-column: 2;
+  }
+  .job__desc {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.65;
+    color: var(--ink-2);
+    max-width: 720px;
+  }
+  .job__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 8px;
+  }
+  .job__list li {
+    position: relative;
+    padding-left: 24px;
+    color: var(--ink-2);
+  }
+  .job__list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.75em;
+    width: 12px;
+    height: 1.5px;
+    background: var(--accent);
+  }
+  .tags {
+    list-style: none;
+    margin: 16px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .tags li {
+    font-size: 14px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+  @media (max-width: 720px) {
+    .job__toggle {
+      grid-template-columns: minmax(0, 1fr) 48px;
+      gap: 6px 16px;
+    }
+    .job__when {
+      grid-column: 1;
+    }
+    .job__title {
+      grid-column: 1;
+    }
+    .job__icon {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+    }
+    .job__content {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .job__content > * {
+      grid-column: 1;
+    }
+  }
+</style>
