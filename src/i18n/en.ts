@@ -29,10 +29,11 @@ const en: typeof es = {
     scroll: 'Scroll',
   },
   metricsTitle: 'Results',
+  metricsBefore: 'Before:',
   metrics: [
-    { from: '~1 week', count: 5, post: ' min', label: 'to analyze infrastructure, thanks to a Python tool' },
-    { from: '~1 day', count: 1, pre: '< ', post: ' hour', label: 'to run a deployment in a banking environment' },
-    { from: '', count: 30, post: '+', label: 'environments monitored with a Checkmk platform built from scratch' },
+    { from: '', count: 2, pre: '', post: '+ years', label: 'as a DevOps Engineer, designing CI/CD pipelines and running infrastructure in enterprise environments.' },
+    { from: '~1 week', count: 5, pre: '', post: ' min', label: 'to analyze infrastructure, thanks to an automation tool I built in Python.' },
+    { from: '', count: 30, pre: '', post: '+', label: 'environments monitored with a Checkmk platform I implemented from scratch.' },
   ],
   about: {
     eyebrow: '01 — About',

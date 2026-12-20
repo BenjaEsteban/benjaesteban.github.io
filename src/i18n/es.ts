@@ -28,10 +28,11 @@ export default {
     scroll: 'Desliza',
   },
   metricsTitle: 'Resultados',
+  metricsBefore: 'Antes:',
   metrics: [
-    { from: '~1 semana', count: 5, post: ' min', label: 'para analizar infraestructura, gracias a una herramienta en Python' },
-    { from: '~1 día', count: 1, pre: '< ', post: ' hora', label: 'para ejecutar un despliegue en un entorno bancario' },
-    { from: '', count: 30, post: '+', label: 'entornos monitoreados con una plataforma Checkmk creada desde cero' },
+    { from: '', count: 2, pre: '', post: '+ años', label: 'de experiencia como DevOps Engineer, diseñando pipelines CI/CD y operando infraestructura en entornos empresariales.' },
+    { from: '~1 semana', count: 5, pre: '', post: ' min', label: 'para analizar infraestructura, gracias a una herramienta de automatización que desarrollé en Python.' },
+    { from: '', count: 30, pre: '', post: '+', label: 'entornos monitoreados con una plataforma Checkmk que implementé desde cero.' },
   ],
   about: {
     eyebrow: '01 — Sobre mí',
