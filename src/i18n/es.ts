@@ -30,9 +30,9 @@ export default {
   metricsTitle: 'Resultados',
   metricsBefore: 'Antes:',
   metrics: [
-    { from: '', count: 2, pre: '', post: '+ años', label: 'de experiencia como DevOps Engineer, diseñando pipelines CI/CD y operando infraestructura en entornos empresariales.' },
-    { from: '~1 semana', count: 5, pre: '', post: ' min', label: 'para analizar infraestructura, gracias a una herramienta de automatización que desarrollé en Python.' },
-    { from: '', count: 30, pre: '', post: '+', label: 'entornos monitoreados con una plataforma Checkmk que implementé desde cero.' },
+    { from: '', count: 2, pre: '', post: '+ años', label: 'de experiencia como DevOps Engineer en entornos empresariales.' },
+    { from: '~1 semana', count: 5, pre: '', post: ' min', label: 'para un análisis de infraestructura que automaticé.' },
+    { from: '', count: 30, pre: '', post: '+', label: 'entornos monitoreados con una plataforma que implementé desde cero.' },
   ],
   about: {
     eyebrow: '01 — Sobre mí',

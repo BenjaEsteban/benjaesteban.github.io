@@ -31,9 +31,9 @@ const en: typeof es = {
   metricsTitle: 'Results',
   metricsBefore: 'Before:',
   metrics: [
-    { from: '', count: 2, pre: '', post: '+ years', label: 'as a DevOps Engineer, designing CI/CD pipelines and running infrastructure in enterprise environments.' },
-    { from: '~1 week', count: 5, pre: '', post: ' min', label: 'to analyze infrastructure, thanks to an automation tool I built in Python.' },
-    { from: '', count: 30, pre: '', post: '+', label: 'environments monitored with a Checkmk platform I implemented from scratch.' },
+    { from: '', count: 2, pre: '', post: '+ years', label: 'of experience as a DevOps Engineer in enterprise environments.' },
+    { from: '~1 week', count: 5, pre: '', post: ' min', label: 'for an infrastructure analysis I automated.' },
+    { from: '', count: 30, pre: '', post: '+', label: 'environments monitored with a platform I built from scratch.' },
   ],
   about: {
     eyebrow: '01 — About',
