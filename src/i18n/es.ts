@@ -23,6 +23,7 @@ export default {
     titleLines: ['DevOps con foco', 'en lo que', '<em>no se ve</em>: que', 'todo funcione.'],
     intro: `Soy ${site.name}, DevOps Engineer con más de 2 años de experiencia en CI/CD, cloud y automatización con Python. Hago que los despliegues sean confiables, que la infraestructura sea reproducible y que el trabajo manual desaparezca.`,
     cv: 'Descargar CV',
+    cvFile: '/cv/Benjamin-Rodriguez-CV-ES.pdf',
     projects: 'Ver proyectos',
     portraitAlt: 'Ilustración a línea de una persona programando en su notebook',
     scroll: 'Desliza',
