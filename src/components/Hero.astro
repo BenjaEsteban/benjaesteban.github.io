@@ -1,6 +1,5 @@
 ---
 import type { Dict } from '../i18n';
-import { site } from '../i18n';
 
 interface Props {
   t: Dict;
@@ -67,7 +66,7 @@ const strokes: { d: string; cls?: string }[] = [
   <div class="hero__bottom anim" style="--d: 5">
     <p class="hero__intro">{t.hero.intro}</p>
     <div class="hero__actions">
-      <a href={site.cv} class="btn btn--primary" target="_blank" rel="noopener">
+      <a href={t.hero.cvFile} class="btn btn--primary" target="_blank" rel="noopener">
         {t.hero.cv} <span class="arrow" aria-hidden="true">↗</span>
       </a>
       <a href="#proyectos" class="btn btn--ghost">{t.hero.projects}</a>

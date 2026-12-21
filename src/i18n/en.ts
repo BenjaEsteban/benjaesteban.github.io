@@ -24,6 +24,7 @@ const en: typeof es = {
     titleLines: ['DevOps focused', 'on what you', '<em>don’t see</em>:', 'things just work.'],
     intro: `I'm ${site.name}, a DevOps Engineer with 2+ years of experience in CI/CD, cloud and Python automation. I make deployments reliable, infrastructure reproducible and manual work disappear.`,
     cv: 'Download CV',
+    cvFile: '/cv/Benjamin-Rodriguez-CV-EN.pdf',
     projects: 'See projects',
     portraitAlt: 'Line drawing of a person coding on a laptop',
     scroll: 'Scroll',
