@@ -19,7 +19,7 @@ export default {
     skip: 'Saltar al contenido',
   },
   hero: {
-    status: 'Disponible para nuevas oportunidades · Talca, Chile · presencial, híbrido o remoto',
+    status: 'Disponible para nuevas oportunidades · Santiago, Chile · presencial, híbrido o remoto',
     titleLines: ['DevOps con foco', 'en lo que', '<em>no se ve</em>: que', 'todo funcione.'],
     intro: `Soy ${site.name}, DevOps Engineer con más de 2 años de experiencia en CI/CD, cloud y automatización con Python. Hago que los despliegues sean confiables, que la infraestructura sea reproducible y que el trabajo manual desaparezca.`,
     cv: 'Descargar CV',
@@ -37,7 +37,7 @@ export default {
     eyebrow: '01 — Sobre mí',
     quote:
       'Me gustan las plataformas donde la confiabilidad y la observabilidad no son un extra, sino el punto de partida.',
-    body: 'He trabajado con Azure, Linux, OpenShift y Terraform en entornos empresariales, mejorando la confiabilidad de pipelines, el rendimiento de los sistemas y eliminando procesos manuales. Además viví 10 meses en Dinamarca con una Working Holiday, una experiencia que reforzó mi inglés y mi forma de trabajar con personas de otras culturas.',
+    body: 'He trabajado con Azure, Linux, OpenShift y Terraform en entornos empresariales, mejorando la confiabilidad de pipelines, el rendimiento de los sistemas y eliminando procesos manuales. Además viví 10 meses en Dinamarca con una visa Working Holiday, una experiencia que reforzó mi inglés y mi forma de trabajar en entornos multiculturales.',
     pillars: [
       { title: 'Entregar', text: 'Pipelines CI/CD confiables que acortan los ciclos de entrega.' },
       { title: 'Automatizar', text: 'Herramientas en Python e infraestructura como código con Terraform.' },
