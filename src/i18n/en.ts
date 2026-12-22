@@ -20,7 +20,7 @@ const en: typeof es = {
     skip: 'Skip to content',
   },
   hero: {
-    status: 'Open to new opportunities · Talca, Chile · on-site, hybrid or remote',
+    status: 'Open to new opportunities · Santiago, Chile · on-site, hybrid or remote',
     titleLines: ['DevOps focused', 'on what you', '<em>don’t see</em>:', 'things just work.'],
     intro: `I'm ${site.name}, a DevOps Engineer with 2+ years of experience in CI/CD, cloud and Python automation. I make deployments reliable, infrastructure reproducible and manual work disappear.`,
     cv: 'Download CV',
@@ -38,7 +38,7 @@ const en: typeof es = {
   about: {
     eyebrow: '01 — About',
     quote: 'I like platforms where reliability and observability are not an extra, but the starting point.',
-    body: 'I have worked with Azure, Linux, OpenShift and Terraform in enterprise environments, making pipelines more reliable, improving system performance and removing manual processes. I also lived in Denmark for 10 months on a Working Holiday, which strengthened my English and the way I work with people from other cultures.',
+    body: 'I have worked with Azure, Linux, OpenShift and Terraform in enterprise environments, making pipelines more reliable, improving system performance and removing manual processes. I also lived in Denmark for 10 months on a Working Holiday visa, an experience that strengthened my English skills and my ability to work in multicultural environments.',
     pillars: [
       { title: 'Deliver', text: 'Reliable CI/CD pipelines that shorten delivery cycles.' },
       { title: 'Automate', text: 'Python tooling and infrastructure as code with Terraform.' },
